@@ -1,0 +1,47 @@
+{
+  "name": "inventorymanager",
+  "version": "1.0.0",
+  "description": "InventoryManager - Offline Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --publish never"
+  },
+  "author": "MASTER LEADER MRB",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.masterleadermrb.inventory",
+    "productName": "InventoryManager",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "V4.html",
+      "xlsx.full.min.js",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "InventoryManager-Setup-${version}.exe"
+    },
+    "publish": null,
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
